@@ -247,9 +247,36 @@
     .sec-link:hover{gap:10px;}
     .tag{font-size:0.63rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;background:var(--orange-soft);color:var(--orange);padding:3px 10px;border-radius:999px;}
 
+    /* ── MAIN PROJECTS ── */
+    #main-projects{padding:6.5rem 2.5rem;background:#fff;}
+    .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;}
+    .mcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:22px;border:1px solid rgba(0,0,0,0.07);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+    .mcard:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(0,0,0,0.12);border-color:var(--orange-mid);}
+    .mcard-iw{position:relative;overflow:hidden;}
+    .mcard-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s ease;}
+    .mcard:hover .mcard-img{transform:scale(1.04);}
+    .mcard-iw::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55),transparent 55%);pointer-events:none;}
+    .mcard-client{position:absolute;left:1.4rem;bottom:1.2rem;z-index:1;color:#fff;font-size:0.68rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;}
+    .mcard-badge{position:absolute;top:1.1rem;left:1.1rem;z-index:1;display:inline-flex;align-items:center;gap:7px;font-size:0.62rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#fff;background:var(--orange);padding:6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(255,107,53,0.4);}
+    .mcard-badge.dark{background:rgba(12,12,12,0.75);backdrop-filter:blur(8px);box-shadow:none;}
+    .mcard-badge .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:bPulse 2s infinite;}
+    .mcard-body{padding:1.6rem 1.75rem 1.75rem;display:flex;flex-direction:column;flex:1;}
+    .mcard-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.8rem;}
+    .mcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1.1;margin-bottom:0.6rem;}
+    .mcard h3 em{font-style:italic;color:var(--orange);}
+    .mcard p{font-size:0.88rem;color:var(--gray);line-height:1.7;margin-bottom:1.25rem;}
+    .mcard p strong{color:var(--black);}
+    .mcard-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(0,0,0,0.07);padding-top:1.1rem;margin-top:auto;}
+    .mcard-stats div{padding-right:0.75rem;}
+    .mcard-stats b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.6rem;line-height:1;margin-bottom:4px;}
+    .mcard-stats b em{color:var(--orange);font-style:italic;}
+    .mcard-stats span{font-size:0.66rem;font-weight:600;color:var(--gray);line-height:1.35;display:block;}
+    .mcard-cta{display:inline-flex;align-items:center;gap:6px;margin-top:1.25rem;font-size:0.8rem;font-weight:800;color:var(--black);border-bottom:1.5px solid var(--orange);width:fit-content;padding-bottom:1px;transition:color .2s,gap .2s;}
+    .mcard:hover .mcard-cta{color:var(--orange);gap:10px;}
+
     /* ── PROJECTS ── */
     #selected-projects{padding:6rem 2.5rem;background:var(--gray-light);}
-    .p2x2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+    .p2x2{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
     .pcard{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:18px;border:1px solid rgba(0,0,0,0.05);overflow:hidden;transition:transform 0.25s ease,box-shadow 0.25s ease;}
     .pcard:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.1);}
     .pcard-iw{overflow:hidden;}
@@ -340,8 +367,8 @@
       #about{padding:4rem 1.25rem;}
       .about-inner{grid-template-columns:1fr;gap:2rem;}
       .about-img-frame img{height:320px;}
-      #selected-projects,#archive,#contact{padding:4rem 1.25rem;}
-      .p2x2{grid-template-columns:1fr;}
+      #selected-projects,#archive,#contact,#main-projects{padding:4rem 1.25rem;}
+      .p2x2,.main-grid{grid-template-columns:1fr;}
       .acard{flex:0 0 100%;}
       .contact-wrap h2{font-size:2.2rem;}
       .sec-title{font-size:1.8rem;}
@@ -353,6 +380,7 @@
       .global-stats{gap:1.5rem;}
     }
     @media(max-width:900px) and (min-width:861px){.acard{flex:0 0 calc(50% - 0.63rem);}}
+    @media(max-width:1024px) and (min-width:861px){.p2x2{grid-template-columns:1fr 1fr;}}
     @media(prefers-reduced-motion:reduce){
       .notif.is-in{animation:none;opacity:1;transform:none;}
       .phone-float,.feat-kicker .dot{animation:none;}
@@ -498,14 +526,59 @@
   </div>
 </section>
 
+<!-- ═══════════ MAIN PROJECTS: SHOPIFY + AMAZON MUSIC ═══════════ -->
+<section id="main-projects">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal"><h2 class="sec-title">Client <span>Projects</span></h2><a href="projects.html" class="sec-link">All projects <i class="ri-arrow-right-line"></i></a></div>
+    <p class="sec-sub reveal">Product and brand work pitched directly to two of the biggest names in commerce: Shopify's VPs and Amazon Music's product team.</p>
+    <div class="main-grid">
+      <a href="projects/shopify.html" class="mcard reveal">
+        <div class="mcard-iw">
+          <img class="mcard-img" src="images/shopify pres 1.jpeg" alt="Presenting Shopify for Students to Shopify VPs">
+          <span class="mcard-badge dark"><span class="dot"></span>Pitched to Shopify VPs</span>
+          <span class="mcard-client">Shopify · Spring 2026</span>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="tag">AI Product Strategy</span><span class="tag">UX Research</span><span class="tag">Gen Z</span></div>
+          <h3>Shopify for Students: <em>AI</em> for Gen Z founders</h3>
+          <p>How can Shopify use AI to turn Gen Z side hustles into real stores? We designed <strong>Duplicate with Sidekick</strong>, an AI feature that clones a proven student store's setup, plus a student gallery and a free-until-first-sale model.</p>
+          <div class="mcard-stats">
+            <div><b><em>84%</em></b><span>would use our AI feature</span></div>
+            <div><b>35→14</b><span>days to launch, our AI target</span></div>
+            <div><b>58</b><span>students surveyed</span></div>
+          </div>
+          <span class="mcard-cta">Read the case study <i class="ri-arrow-right-line"></i></span>
+        </div>
+      </a>
+      <a href="projects/amazon-music.html" class="mcard reveal">
+        <div class="mcard-iw">
+          <img class="mcard-img" src="images/WhatsApp Image 2025-03-26 at 04.46.12.jpeg" alt="Pitching at Amazon Music HQ in San Francisco">
+          <span class="mcard-badge"><span class="dot"></span>Concept shipped · 2025 Delivered</span>
+          <span class="mcard-client">Amazon Music · Winter 2025</span>
+        </div>
+        <div class="mcard-body">
+          <div class="mcard-tags"><span class="tag">UX/UI</span><span class="tag">Branding</span><span class="tag">Product Thinking</span></div>
+          <h3>Amazon Music: <em>making fandom shippable</em></h3>
+          <p>Pitched at Amazon Music HQ in SF: four concepts for its 80M+ users. My personalized <strong>Playback Poster</strong> was the PM's favorite, and months later a personalized poster became the centerpiece of Amazon Music's 2025 Delivered.</p>
+          <div class="mcard-stats">
+            <div><b><em>Shipped</em></b><span>poster in 2025 Delivered</span></div>
+            <div><b>80M+</b><span>users in scope</span></div>
+            <div><b>3</b><span>Figma prototypes</span></div>
+          </div>
+          <span class="mcard-cta">Read the case study <i class="ri-arrow-right-line"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- SELECTED PROJECTS -->
 <section id="selected-projects">
   <div class="sec-inner">
     <div class="sec-hdr"><h2 class="sec-title">Selected <span>Projects</span></h2><a href="projects.html" class="sec-link">All projects <i class="ri-arrow-right-line"></i></a></div>
-    <p class="sec-sub">A handful of my favourite pieces of work, from startup rebrands to global campaign strategy. Each one taught me something new.</p>
+    <p class="sec-sub">More favourites, from a startup rebrand to a record-breaking campaign to wearable tech. Each one taught me something new.</p>
     <div class="p2x2">
       <a href="projects/wingrep.html" class="pcard"><div class="pcard-iw"><img class="pcard-img" src="images/wingrep mockup.png" alt="WingRep"></div><div class="pcard-body"><div class="pcard-tags"><span class="tag">Web Dev / Design</span><span class="tag">Marketing</span></div><h3>WingRep Startup Rebrand</h3><p>End-to-end rebrand: PM, branding, and web design for a SF B2B SaaS startup, supporting $600K+ raised.</p></div></a>
-      <a href="projects/amazon-music.html" class="pcard"><div class="pcard-iw"><img class="pcard-img" src="images/WhatsApp Image 2025-03-26 at 04.46.12.jpeg" alt="Amazon Music"></div><div class="pcard-body"><div class="pcard-tags"><span class="tag">UX/UI</span><span class="tag">Branding</span></div><h3>Amazon Music Marketplace Integration</h3><p>Branding and UI/UX externship exploring an e-commerce/music fusion for Amazon Music's 80M+ user base.</p></div></a>
       <a href="projects/brasa-summit.html" class="pcard"><div class="pcard-iw"><img class="pcard-img" src="images/summit 5.jpeg" alt="BRASA Summit"></div><div class="pcard-body"><div class="pcard-tags"><span class="tag">Social Media</span><span class="tag">Marketing</span></div><h3>BRASA Summit 2024 Campaign</h3><p>Led the marketing campaign achieving a 520% surge in registrations, the most successful BRASA event in 10 years.</p></div></a>
       <a href="projects/there4you.html" class="pcard"><div class="pcard-iw"><img class="pcard-img" src="images/t4y.jpeg" alt="THERE4YOU"></div><div class="pcard-body"><div class="pcard-tags"><span class="tag">Product Design</span><span class="tag">Internship</span></div><h3>THERE4YOU Smart Bracelet</h3><p>Interned at Upkey to develop wearable anti-harassment tech, from product concept to brand identity.</p></div></a>
     </div>

@@ -112,7 +112,48 @@
     footer a{color:var(--orange);text-decoration:none;}
     footer strong{color:#888;font-weight:500;}
     :where([class^="ri-"])::before{content:"\f3c2";}
+
+    /* ── SHIPPED BADGE (hero) ── */
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:0.68rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);background:rgba(255,107,53,0.12);border:1px solid rgba(255,107,53,0.45);padding:6px 14px;border-radius:999px;margin-bottom:1rem;text-decoration:none;backdrop-filter:blur(6px);}
+    .hero-badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,53,0.6);}70%{box-shadow:0 0 0 10px rgba(255,107,53,0);}100%{box-shadow:0 0 0 0 rgba(255,107,53,0);}}
+
+    /* ── SHIPPED SECTION ── */
+    .shipped{background:var(--black);color:#fff;position:relative;overflow:hidden;padding:5rem 2.5rem;}
+    .shipped::before{content:'';position:absolute;width:560px;height:560px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(255,107,53,0.28),transparent 65%);pointer-events:none;}
+    .shipped-inner{max-width:860px;margin:0 auto;position:relative;}
+    .shipped .section-h{color:#fff;}
+    .shipped .body-text{color:rgba(255,255,255,0.66);}
+    .shipped .body-text strong{color:#fff;}
+    .shipped-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:2.5rem;align-items:center;margin-top:2.5rem;}
+    .shipped-poster{border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.55);transform:rotate(-2deg);border:1px solid rgba(255,255,255,0.08);}
+    .shipped-poster img{width:100%;display:block;}
+    .shipped-poster-cap{font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:1rem;text-align:center;font-style:italic;}
+    .timeline{list-style:none;position:relative;display:grid;gap:1.5rem;}
+    .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,0.12);}
+    .tl{position:relative;padding-left:2rem;}
+    .tl::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--black);border:2px solid rgba(255,255,255,0.3);}
+    .tl.hl::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 5px rgba(255,107,53,0.2);}
+    .tl-date{font-size:0.62rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:0.3rem;}
+    .tl.hl .tl-date{color:var(--orange);}
+    .tl h4{font-size:0.95rem;font-weight:800;margin-bottom:0.3rem;}
+    .tl p{font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.65;}
+    .shipped-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;}
+    .btn-light{background:#fff;color:var(--black);padding:0.8rem 2rem;border-radius:999px;font-size:0.85rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all 0.22s;}
+    .btn-light:hover{background:var(--orange);color:#fff;transform:translateY(-2px);}
+    .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.25);padding:0.8rem 2rem;border-radius:999px;font-size:0.85rem;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all 0.22s;}
+    .btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px);}
+
+    /* Callout inside steps */
+    .callout{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;background:var(--orange-soft);border:1px solid var(--orange-mid);border-radius:14px;padding:1.25rem 1.4rem;margin-top:1.5rem;}
+    .callout i{font-size:1.3rem;color:var(--orange);line-height:1;}
+    .callout p{font-size:0.86rem;color:var(--black);line-height:1.65;}
+    .callout a{color:var(--orange);font-weight:700;}
+
     @media(max-width:768px){
+      .shipped{padding:3.5rem 1.25rem;}
+      .shipped-grid{grid-template-columns:1fr;gap:2rem;}
+      .shipped-poster{max-width:260px;margin:0 auto;}
       .nav-inner{padding:0 1.25rem;}.proj-hero-overlay{padding:2rem 1.5rem;}.proj-hero h1{font-size:clamp(1.8rem,7vw,2.5rem);}
       .proj-info-section{padding:2rem 1.25rem 0;}.proj-meta-row{grid-template-columns:1fr 1fr;}
       .proj-meta-item{border-right:none;border-bottom:1px solid rgba(0,0,0,0.07);padding:1.25rem;}.proj-meta-item:last-child{border-bottom:none;}
@@ -149,6 +190,7 @@
   <img class="proj-hero-img" src="../images/WhatsApp Image 2025-03-26 at 04.46.12.jpeg" alt="Amazon Music">
   <div class="proj-hero-overlay">
     <div class="proj-hero-content">
+      <a href="#shipped" class="hero-badge"><span class="pulse"></span>Concept shipped · Amazon Music 2025 Delivered</a>
       <div class="proj-hero-tags">
         <span class="proj-hero-tag">UX/UI Design</span>
         <span class="proj-hero-tag">Branding</span>
@@ -156,7 +198,7 @@
         <span class="proj-hero-tag">Externship · SF</span>
       </div>
       <h1>Amazon Music <em>×</em><br>Marketplace Integration</h1>
-      <p class="proj-hero-sub">Reimagining how Amazon Music leverages physical products and fan identity, designed for 80M+ users and pitched at Amazon HQ in San Francisco.</p>
+      <p class="proj-hero-sub">Reimagining how Amazon Music leverages physical products and fan identity, designed for 80M+ users and pitched at Amazon HQ in San Francisco. Nine months later, a personalized year-in-music poster became the centerpiece of Amazon Music's 2025 Delivered.</p>
     </div>
   </div>
 </div>
@@ -206,7 +248,7 @@
       <div class="stat-item"><span class="stat-num">4</span><div class="stat-lbl">Original concepts designed</div></div>
       <div class="stat-item"><span class="stat-num">3</span><div class="stat-lbl">Interactive Figma prototypes</div></div>
       <div class="stat-item"><span class="stat-num">3</span><div class="stat-lbl">Custom posters</div></div>
-      <div class="stat-item"><span class="stat-num"><em>★</em></span><div class="stat-lbl">Poster highlighted by Amazon PM</div><div class="stat-note">Pitched at Amazon HQ, SF</div></div>
+      <div class="stat-item"><span class="stat-num"><em>Shipped</em></span><div class="stat-lbl">Poster concept now live in 2025 Delivered</div><div class="stat-note">Launched Dec 2025 in 12 countries</div></div>
     </div>
   </div>
 </div>
@@ -222,9 +264,48 @@
     <p>"I love all of these ideas! I feel there is a lot of potential in this and I'm especially impressed and curious about the yearly recap posters."</p>
     <cite>— Ebube, Amazon Music Product Manager</cite>
   </div>
+</div>
 
-  <hr class="sec-divider">
+<!-- ═══════════ FROM PITCH TO PRODUCT ═══════════ -->
+<section class="shipped" id="shipped">
+  <div class="shipped-inner">
+    <div class="section-label">From pitch to product</div>
+    <h2 class="section-h">The poster we pitched became <em>Amazon Music's 2025 Delivered.</em></h2>
+    <p class="body-text">When we pitched in March 2025, Amazon Music's year-end recap, <strong>Delivered</strong>, was a set of in-app stat cards. Our hero concept was the <strong>Playback Poster</strong>: a personalized poster that turns your year of listening into something you can display. It was the idea Amazon's product team was most excited about.</p>
+    <p class="body-text">In December 2025, Amazon Music launched <strong>2025 Delivered</strong> with a <strong>personalized festival poster as its centerpiece</strong>, showing each listener's "dream lineup" of their most-streamed artists. It's live for Amazon Music listeners in 12 countries.</p>
 
+    <div class="shipped-grid">
+      <div>
+        <div class="shipped-poster"><img src="../images/Taylor.png" alt="My Playback Poster concept, pitched in March 2025"></div>
+        <p class="shipped-poster-cap">My Playback Poster concept, pitched March 2025</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl">
+          <div class="tl-date">Dec 2024</div>
+          <h4>Amazon Music launches its first Delivered</h4>
+          <p>A Spotify Wrapped-style recap of top songs, artists, and podcasts as shareable stat cards. There's no poster.</p>
+        </li>
+        <li class="tl hl">
+          <div class="tl-date">Mar 2025</div>
+          <h4>We pitch the Playback Poster at Amazon Music HQ</h4>
+          <p>A personalized yearly-recap poster built from your listening stats. Amazon Music's PM singled out the yearly recap posters as the idea they were most impressed by.</p>
+        </li>
+        <li class="tl hl">
+          <div class="tl-date">Dec 2025</div>
+          <h4>2025 Delivered launches with a personalized poster</h4>
+          <p>Each listener gets a custom festival poster starring their top artists, shareable on social media in 12 countries.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="shipped-links">
+      <a href="https://www.aboutamazon.com/news/entertainment/amazon-music-delivered-streaming-insights" target="_blank" rel="noopener" class="btn-light">See 2025 Delivered on About Amazon <i class="ri-arrow-right-up-line"></i></a>
+      <a href="https://techcrunch.com/2025/12/02/amazon-musics-2025-delivered-is-now-here-to-compete-with-spotify-wrapped" target="_blank" rel="noopener" class="btn-ghost">TechCrunch coverage <i class="ri-arrow-right-up-line"></i></a>
+    </div>
+  </div>
+</section>
+
+<div class="proj-body" style="padding-top:4.5rem;">
   <div class="section-label">Process</div>
   <h2 class="section-h">From insight to <em>prototype.</em></h2>
 
@@ -241,7 +322,7 @@
         <div class="img-2col" style="margin-top:1.5rem;">
           <div class="img-frame"><img src="../images/IMG_7587.jpg" alt="Workshop sketching"></div>
           <div class="img-frame"><img src="../images/IMG_3035.jpg" alt="Ideation session"></div>
-          <div class="img-full" style="margin-top:0.5rem;"><img src="../images/IMG_3037.jpg" alt="Pitch at Amazon HQ"></div>
+          <div class="img-full" style="margin:0;grid-column:1 / -1;"><img src="../images/IMG_3037.jpg" alt="Pitch at Amazon HQ"></div>
 
         </div>
         <p class="img-caption">Workshop sketches and ideation sessions at the Segal Design Institute</p>
@@ -276,6 +357,10 @@
           <div class="poster-frame"><img src="../images/Hozier.png" alt="Hozier poster"></div>
         </div>
         <p class="img-caption">Three custom Playback Posters: Taylor Swift, Kendrick Lamar, and Hozier</p>
+        <div class="callout">
+          <i class="ri-rocket-2-line"></i>
+          <p><strong>Where it went next:</strong> in December 2025, a personalized year-in-music poster became the centerpiece of Amazon Music's 2025 Delivered. <a href="#shipped">See the timeline ↑</a></p>
+        </div>
       </div>
     </div>
 
@@ -314,6 +399,7 @@
     <p class="body-text">This project fundamentally changed how I think about digital products. Designing for Amazon's ecosystem meant thinking far beyond screens, into cardboard, ink, logistics, nostalgia, and the social psychology of sharing your taste with the world.</p>
     <p class="body-text">The Playback Poster taught me something specific: the most resonant products make invisible things visible. Streaming is invisible. A poster on your wall is not. Great design finds the bridge between the two.</p>
     <p class="body-text">Presenting to an Amazon PM in person also sharpened my ability to defend creative choices with both emotional and business logic simultaneously.</p>
+    <p class="body-text">Then, months later, I opened Amazon Music and saw a personalized poster at the center of 2025 Delivered. Seeing an idea from a student pitch show up in a product used in 12 countries showed me that a concept with a clear emotional hook can travel much further than the room you pitch it in.</p>
     <div style="margin-top:2rem;"><a href="../index.html#projects" class="btn-outline"><i class="ri-arrow-left-line"></i> All projects</a></div>
   </div>
 </div>
